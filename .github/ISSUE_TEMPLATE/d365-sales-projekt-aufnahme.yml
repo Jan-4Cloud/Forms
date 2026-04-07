@@ -1,0 +1,806 @@
+name: 🚀 D365 Sales – Projekt-Anfrage & Anforderungsaufnahme
+description: >
+  Bitte füllen Sie dieses Formular vollständig aus. Es hilft uns,
+  Ihr Dynamics 365 Sales Projekt optimal vorzubereiten und schnell
+  in die Umsetzung zu gehen. (ca. 10–15 Minuten)
+title: "[D365-Projekt] Anforderungsaufnahme – [Firmenname]"
+labels: ["d365-sales", "neue-anfrage", "anforderungsaufnahme"]
+assignees:
+  - Jan-4Cloud
+
+body:
+
+  # ─────────────────────────────────────────────────────────
+  #  BLOCK 0 – EINLEITUNG
+  # ─────────────────────────────────────────────────────────
+
+  - type: markdown
+    attributes:
+      value: |
+        ## 👋 Willkommen zur Projektanforderungsaufnahme
+        
+        Vielen Dank, dass Sie sich die Zeit nehmen, dieses Formular auszufüllen.
+        Ihre Antworten ermöglichen es uns, Ihr **Dynamics 365 Sales Projekt**
+        gezielt vorzubereiten – ohne lange Rückfragen.
+        
+        > 💡 **Tipp:** Antworten Sie so konkret wie möglich. Bei Unsicherheit
+        > wählen Sie die Option *„Weiß ich noch nicht"* oder schreiben Sie einen
+        > kurzen Kommentar. Es gibt keine falschen Antworten!
+        
+        ---
+        ### 📋 Abschnitte dieses Formulars
+        | # | Thema |
+        |---|---|
+        | 1 | Unternehmen & Ansprechpartner |
+        | 2 | Projekt & Lizenzierung |
+        | 3 | Technische Umgebung |
+        | 4 | Vertriebsprozess & Datenmodell |
+        | 5 | Benutzer & Sicherheit |
+        | 6 | Integrationen & Schnittstellen |
+        | 7 | Datenmigration |
+        | 8 | Sonderwünsche & Prioritäten |
+        ---
+
+  # ─────────────────────────────────────────────────────────
+  #  BLOCK 1 – UNTERNEHMEN & ANSPRECHPARTNER
+  # ─────────────────────────────────────────────────────────
+
+  - type: markdown
+    attributes:
+      value: "## 🏢 1 · Unternehmen & Ansprechpartner"
+
+  - type: input
+    id: firma
+    attributes:
+      label: Firmenname
+      placeholder: "z. B. Mustermann GmbH"
+    validations:
+      required: true
+
+  - type: input
+    id: ansprechpartner_name
+    attributes:
+      label: Ihr Name & Position
+      placeholder: "z. B. Max Mustermann, IT-Leiter"
+    validations:
+      required: true
+
+  - type: input
+    id: ansprechpartner_email
+    attributes:
+      label: E-Mail-Adresse (für Rückfragen)
+      placeholder: "max.mustermann@firma.de"
+    validations:
+      required: true
+
+  - type: input
+    id: ansprechpartner_telefon
+    attributes:
+      label: Telefonnummer (optional)
+      placeholder: "+49 123 456789"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: branche
+    attributes:
+      label: Branche Ihres Unternehmens
+      options:
+        - Maschinenbau / Industrie
+        - IT / Software / SaaS
+        - Handel / Distribution
+        - Dienstleistungen / Beratung
+        - Bau / Immobilien
+        - Gesundheitswesen / Pharma
+        - Finanzdienstleistungen
+        - Transport / Logistik
+        - Energie / Utilities
+        - Sonstiges (bitte unten beschreiben)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: unternehmensgroesse
+    attributes:
+      label: Unternehmensgröße (Mitarbeiter gesamt)
+      options:
+        - 1 – 50
+        - 51 – 250
+        - 251 – 1.000
+        - 1.001 – 5.000
+        - Mehr als 5.000
+    validations:
+      required: true
+
+  - type: input
+    id: vertrieb_anzahl
+    attributes:
+      label: Wie viele Mitarbeiter arbeiten im Vertrieb?
+      description: "Bitte Gesamtzahl der Vertriebsnutzer angeben (Innen- + Außendienst)."
+      placeholder: "z. B. 15"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: land
+    attributes:
+      label: Hauptstandort / Region
+      options:
+        - Deutschland
+        - Österreich
+        - Schweiz
+        - DACH (mehrere Länder)
+        - Sonstige / International
+    validations:
+      required: true
+
+  # ─────────────────────────────────────────────────────────
+  #  BLOCK 2 – PROJEKT & LIZENZIERUNG
+  # ─────────────────────────────────────────────────────────
+
+  - type: markdown
+    attributes:
+      value: "---\n## 📦 2 · Projekt & Lizenzierung"
+
+  - type: dropdown
+    id: projektstatus
+    attributes:
+      label: In welcher Phase befindet sich das Projekt aktuell?
+      options:
+        - Erste Orientierung / Evaluierung
+        - Entscheidung gefallen – Planung läuft
+        - Budget genehmigt – Umsetzung kann starten
+        - Proof of Concept (PoC) gewünscht
+        - Bereits laufendes Projekt (Übernahme / Erweiterung)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: lizenz_typ
+    attributes:
+      label: Welche Dynamics 365 Sales Lizenz ist geplant / vorhanden?
+      options:
+        - D365 Sales Professional
+        - D365 Sales Enterprise
+        - D365 Sales Premium (inkl. Sales Insights / Copilot)
+        - Noch nicht entschieden
+        - Bereits vorhanden (bitte Version unten angeben)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: microsoft365
+    attributes:
+      label: Ist Microsoft 365 bereits im Unternehmen im Einsatz?
+      options:
+        - "Ja – Microsoft 365 Business Basic/Standard/Premium"
+        - "Ja – Microsoft 365 Enterprise (E3/E5)"
+        - "Ja – aber nur Exchange Online"
+        - "Nein"
+        - "Weiß ich nicht"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: azure_ad
+    attributes:
+      label: Ist Azure Active Directory (Entra ID) vorhanden / konfiguriert?
+      options:
+        - "Ja – vollständig konfiguriert"
+        - "Ja – aber grundlegende Konfiguration"
+        - "Nein – muss noch eingerichtet werden"
+        - "Weiß ich nicht"
+    validations:
+      required: true
+
+  - type: input
+    id: wunsch_go_live
+    attributes:
+      label: Gewünschtes Go-Live Datum (ungefähr)
+      placeholder: "z. B. Q3 2026 / Oktober 2026"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: budget_rahmen
+    attributes:
+      label: Gibt es ein grobes Implementierungsbudget (ohne Lizenzen)?
+      description: "Diese Angabe hilft uns, den Projektumfang realistisch einzuschätzen."
+      options:
+        - Unter 10.000 €
+        - 10.000 € – 30.000 €
+        - 30.000 € – 75.000 €
+        - 75.000 € – 150.000 €
+        - Über 150.000 €
+        - Noch nicht definiert / flexibel
+        - Keine Angabe
+    validations:
+      required: false
+
+  # ─────────────────────────────────────────────────────────
+  #  BLOCK 3 – TECHNISCHE UMGEBUNG
+  # ─────────────────────────────────────────────────────────
+
+  - type: markdown
+    attributes:
+      value: "---\n## ⚙️ 3 · Technische Umgebung"
+
+  - type: dropdown
+    id: crm_vorher
+    attributes:
+      label: Welches CRM / welche Lösung wird aktuell genutzt?
+      options:
+        - Kein CRM (Excel / keine systematische Lösung)
+        - Salesforce
+        - HubSpot
+        - SAP CRM / SAP Sales Cloud
+        - Microsoft Dynamics (ältere Version)
+        - Pipedrive
+        - Zoho CRM
+        - Eigene / individuelle Lösung
+        - Sonstiges (bitte unten beschreiben)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: erp_system
+    attributes:
+      label: Welches ERP-System ist im Einsatz?
+      options:
+        - SAP S/4HANA
+        - SAP ECC
+        - Microsoft Dynamics 365 Business Central
+        - Microsoft Dynamics 365 Finance & Operations
+        - Microsoft Dynamics NAV / AX
+        - DATEV
+        - Sage
+        - proALPHA
+        - infor
+        - Kein ERP
+        - Sonstiges (bitte unten beschreiben)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: umgebungen_anzahl
+    attributes:
+      label: Wie viele Power Platform Umgebungen werden benötigt?
+      description: "Typisch: Entwicklung (DEV) → Test → Produktion"
+      options:
+        - 1 Umgebung (nur Produktion)
+        - 2 Umgebungen (Test + Produktion)
+        - 3 Umgebungen (DEV + Test + Produktion)
+        - Mehr als 3 (bitte unten beschreiben)
+        - Weiß ich noch nicht
+    validations:
+      required: true
+
+  - type: dropdown
+    id: region_daten
+    attributes:
+      label: Wo sollen die Daten gespeichert werden?
+      description: "Wichtig für Compliance und DSGVO."
+      options:
+        - Europa (empfohlen für DACH)
+        - Deutschland (Germany North / Germany West Central)
+        - Weiß ich nicht – bitte beraten
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sharepoint
+    attributes:
+      label: Soll SharePoint Online für Dokumentenverwaltung genutzt werden?
+      options:
+        - "Ja – SharePoint ist bereits vorhanden"
+        - "Ja – SharePoint muss noch eingerichtet werden"
+        - "Nein"
+        - "Weiß ich noch nicht"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: teams
+    attributes:
+      label: Wird Microsoft Teams genutzt?
+      options:
+        - "Ja – aktiv im Einsatz"
+        - "Ja – aber kaum genutzt"
+        - "Nein"
+    validations:
+      required: true
+
+  # ─────────────────────────────────────────────────────────
+  #  BLOCK 4 – VERTRIEBSPROZESS & DATENMODELL
+  # ─────────────────────────────────────────────────────────
+
+  - type: markdown
+    attributes:
+      value: "---\n## 🎯 4 · Vertriebsprozess & Datenmodell"
+
+  - type: dropdown
+    id: vertrieb_modell
+    attributes:
+      label: Wie ist Ihr Vertrieb strukturiert?
+      multiple: true
+      options:
+        - Innendienst (telefonisch / digital)
+        - Außendienst (Kundenbesuche vor Ort)
+        - Key Account Management
+        - Partnervertrieb / indirekter Vertrieb
+        - Inside Sales (transaktional / online)
+        - Projektgeschäft (B2B, längere Zyklen)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sales_cycle
+    attributes:
+      label: Wie lang ist Ihr typischer Verkaufszyklus?
+      options:
+        - Sehr kurz (< 1 Woche)
+        - Kurz (1–4 Wochen)
+        - Mittel (1–3 Monate)
+        - Lang (3–12 Monate)
+        - Sehr lang (> 12 Monate)
+        - Sehr unterschiedlich je nach Produkt/Kunde
+    validations:
+      required: true
+
+  - type: dropdown
+    id: lead_quellen
+    attributes:
+      label: Woher kommen Ihre Leads? (Mehrfachauswahl)
+      multiple: true
+      options:
+        - Website / Kontaktformular
+        - Messen / Veranstaltungen
+        - Empfehlung / Referenz
+        - Kaltakquise (outbound)
+        - Marketing-Kampagnen (E-Mail / Social)
+        - Partner / Reseller
+        - Bestandskunden (Upsell/Cross-Sell)
+        - Ausschreibungen / Tender
+        - Sonstiges
+    validations:
+      required: true
+
+  - type: textarea
+    id: vertriebsphasen
+    attributes:
+      label: Wie sehen Ihre Vertriebsphasen aus?
+      description: >
+        Bitte beschreiben Sie Ihren typischen Vertriebsprozess –
+        von der ersten Kontaktaufnahme bis zum Abschluss.
+        Wenn Sie die Schritte kennen, listen Sie diese bitte auf.
+      placeholder: |
+        Beispiel:
+        1. Lead identifizieren
+        2. Erstkontakt / Bedarfsermittlung
+        3. Demo / Präsentation
+        4. Angebot erstellen
+        5. Verhandlung
+        6. Auftrag / Abschluss
+        7. Übergabe an Projektteam
+    validations:
+      required: true
+
+  - type: dropdown
+    id: angebote
+    attributes:
+      label: Werden Angebote in Dynamics 365 erstellt?
+      options:
+        - "Ja – Angebote sollen in D365 erstellt und verwaltet werden"
+        - "Ja – mit Word-/PDF-Vorlage direkt aus D365"
+        - "Nein – Angebote werden extern erstellt (z. B. Word / ERP)"
+        - "Weiß ich noch nicht"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: produktkatalog
+    attributes:
+      label: Soll ein Produktkatalog / Preisliste in D365 gepflegt werden?
+      options:
+        - "Ja – vollständiger Produktkatalog mit Preislisten"
+        - "Ja – vereinfacht (nur wichtigste Produkte / Dienstleistungen)"
+        - "Nein – Preise kommen aus dem ERP"
+        - "Weiß ich noch nicht"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: win_loss
+    attributes:
+      label: Sollen Gewinn- und Verlustgründe erfasst werden?
+      description: "Wichtig für spätere Analyse der Vertriebsperformance."
+      options:
+        - "Ja – ist uns wichtig"
+        - "Ja – aber einfach gehalten"
+        - "Nein"
+        - "Weiß ich noch nicht"
+    validations:
+      required: true
+
+  - type: textarea
+    id: besondere_felder
+    attributes:
+      label: Gibt es branchenspezifische Felder oder Informationen, die Sie unbedingt erfassen müssen?
+      description: >
+        Denken Sie z. B. an spezifische Klassifizierungen, Nummern,
+        Zertifikate, Compliance-Felder oder Kundenanforderungen.
+      placeholder: |
+        Beispiele:
+        - Technische Zertifikate des Kunden (ISO, ATEX, ...)
+        - Rahmenvertrags-Nummer
+        - Handelsregister-Nummer
+        - Interne Kundennummer aus dem ERP
+        - DSGVO-Einwilligung mit Zeitstempel
+        - Lieferland / Incoterms
+    validations:
+      required: false
+
+  # ─────────────────────────────────────────────────────────
+  #  BLOCK 5 – BENUTZER & SICHERHEIT
+  # ─────────────────────────────────────────────────────────
+
+  - type: markdown
+    attributes:
+      value: "---\n## 👥 5 · Benutzer & Sicherheit"
+
+  - type: dropdown
+    id: rollen_benoetigt
+    attributes:
+      label: Welche Benutzergruppen/Rollen gibt es in Ihrem Vertrieb? (Mehrfachauswahl)
+      multiple: true
+      options:
+        - Vertriebsmitarbeiter (Innendienst)
+        - Vertriebsmitarbeiter (Außendienst)
+        - Vertriebsleiter / Sales Manager
+        - Key Account Manager
+        - Marketing / Lead Management
+        - Vertriebsassistenz / Backoffice
+        - Geschäftsführung (nur lesend / Reporting)
+        - IT-Administrator
+        - Externer Partner / Agent
+    validations:
+      required: true
+
+  - type: dropdown
+    id: datensichtbarkeit
+    attributes:
+      label: Sollen Vertriebler die Opportunities ihrer Kollegen sehen können?
+      description: "Dies beeinflusst die Sicherheitsrollen-Konfiguration wesentlich."
+      options:
+        - "Nein – jeder sieht nur seine eigenen Daten"
+        - "Ja – innerhalb des gleichen Teams / der gleichen Region"
+        - "Ja – alle Vertriebler sehen alle Daten (transparente Pipeline)"
+        - "Differenziert: Leads privat, Accounts/Kunden geteilt"
+        - "Weiß ich noch nicht – bitte beraten"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: vertriebsgebiete
+    attributes:
+      label: Gibt es Vertriebsgebiete oder regionale Zuständigkeiten?
+      options:
+        - "Ja – klar definierte Regionen / Gebiete"
+        - "Ja – nach Branche oder Kundensegment"
+        - "Ja – nach Produktlinie"
+        - "Nein – keine feste Aufteilung"
+        - "Weiß ich noch nicht"
+    validations:
+      required: true
+
+  - type: textarea
+    id: org_struktur
+    attributes:
+      label: Wie ist Ihre Vertriebsorganisation aufgebaut? (Organigramm / Beschreibung)
+      description: >
+        Eine kurze Beschreibung der Hierarchie hilft uns bei der
+        Konfiguration der Geschäftseinheiten und Sicherheitsrollen.
+      placeholder: |
+        Beispiel:
+        - Vertriebsleiter (1 Person) → sieht alle Daten
+        - Team Nord: 4 Außendienstler + 2 Innendienstler
+        - Team Süd: 3 Außendienstler + 1 Innendienstler
+        - Key Account: 2 Personen, betreuen Kunden überregional
+    validations:
+      required: false
+
+  - type: dropdown
+    id: sensible_felder
+    attributes:
+      label: Gibt es Felder, die nur bestimmte Personen sehen dürfen?
+      description: "z. B. Margen, Rabatte, interne Kommentare, Gehälter in Teamzielen"
+      options:
+        - "Ja – Margen / Deckungsbeiträge nur für Leitung"
+        - "Ja – Rabattfelder nur für bestimmte Rollen"
+        - "Ja – interne Notizen / Kommentare eingeschränkt"
+        - "Nein – alle relevanten Felder für alle sichtbar"
+        - "Weiß ich noch nicht"
+    validations:
+      required: true
+
+  # ─────────────────────────────────────────────────────────
+  #  BLOCK 6 – INTEGRATIONEN & SCHNITTSTELLEN
+  # ─────────────────────────────────────────────────────────
+
+  - type: markdown
+    attributes:
+      value: "---\n## 🔌 6 · Integrationen & Schnittstellen"
+
+  - type: checkboxes
+    id: integrationen
+    attributes:
+      label: Welche Integrationen werden benötigt? (Mehrfachauswahl)
+      description: "Bitte alles ankreuzen, was relevant ist oder möglicherweise relevant sein könnte."
+      options:
+        - label: "📧 E-Mail-Integration (Outlook / Exchange)"
+        - label: "📅 Kalender-Synchronisation (Outlook-Termine)"
+        - label: "👤 Kontakte-Synchronisation (Outlook-Kontakte)"
+        - label: "🏢 SharePoint Dokumentenverwaltung"
+        - label: "💬 Microsoft Teams (Benachrichtigungen / Collaboration)"
+        - label: "📊 Power BI (Reporting & Dashboards)"
+        - label: "🏭 ERP-Integration (bidirektional: Kunden, Aufträge, Preise)"
+        - label: "🌐 Website / Kontaktformular (Lead-Import automatisch)"
+        - label: "📩 E-Mail-Marketing (z. B. Mailchimp, Evalanche, HubSpot)"
+        - label: "📞 Telefonie / CTI (Click-to-Call, Gesprächsprotokoll)"
+        - label: "🤝 Partnerportal / Extranet"
+        - label: "🗺️ Gebietsplanung / Routing (z. B. PTV, Google Maps)"
+        - label: "🔍 Bonitätsprüfung (z. B. Creditreform, Bürgel)"
+        - label: "📝 Dokumentenerstellung (z. B. DocuSign, Nintex, DCP)"
+        - label: "🤖 Copilot for Sales / KI-Funktionen"
+    validations:
+      required: false
+
+  - type: textarea
+    id: integrationen_detail
+    attributes:
+      label: Details zu den gewünschten Integrationen
+      description: >
+        Falls Sie oben Integrationen angekreuzt haben:
+        Bitte beschreiben Sie kurz, was synchronisiert werden soll
+        und in welche Richtung (D365 → ERP, ERP → D365, bidirektional).
+      placeholder: |
+        Beispiel:
+        - ERP (SAP): Kundenstamm soll aus SAP in D365 gezogen werden (täglich).
+          Aufträge sollen aus D365 nach SAP übergeben werden.
+          Preise kommen aus SAP-Preislisten.
+        - Website: Kontaktformular soll automatisch als Lead in D365 anlanden.
+        - Telefonie: Wir nutzen ESTOS ECSTA, Click-to-Call gewünscht.
+    validations:
+      required: false
+
+  # ─────────────────────────────────────────────────────────
+  #  BLOCK 7 – DATENMIGRATION
+  # ─────────────────────────────────────────────────────────
+
+  - type: markdown
+    attributes:
+      value: "---\n## 📦 7 · Datenmigration"
+
+  - type: dropdown
+    id: migration_umfang
+    attributes:
+      label: Welche Daten sollen aus dem bisherigen System migriert werden?
+      multiple: true
+      options:
+        - Firmen / Kunden (Accounts)
+        - Kontakte / Ansprechpartner
+        - Aktive Leads
+        - Aktive Opportunities / laufende Angebote
+        - Historische Opportunities (Vergangenheit)
+        - Angebote / Dokumente
+        - Aufgaben & Aktivitäten (E-Mails, Anrufe, Termine)
+        - Produktkatalog / Preislisten
+        - Gar keine Migration (Neustart mit leerer Datenbank)
+        - Weiß ich noch nicht
+    validations:
+      required: true
+
+  - type: input
+    id: migration_volumen
+    attributes:
+      label: Wie viele Datensätze sind es ungefähr? (Accounts / Kontakte)
+      placeholder: "z. B. ~500 Firmen, ~2.000 Kontakte, ~300 offene Opportunities"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: datenqualitaet
+    attributes:
+      label: Wie würden Sie die Qualität Ihrer aktuellen Daten einschätzen?
+      options:
+        - Sehr gut – aktuell, vollständig, keine Duplikate
+        - Gut – überwiegend aktuell, wenige Duplikate
+        - Mittel – teilweise veraltet, einige Duplikate
+        - Schlecht – viele veraltete / unvollständige Daten
+        - Sehr schlecht – intensive Bereinigung nötig
+    validations:
+      required: true
+
+  - type: dropdown
+    id: daten_export
+    attributes:
+      label: Können die Daten aus dem bisherigen System exportiert werden?
+      options:
+        - "Ja – Excel / CSV Export ist möglich"
+        - "Ja – direkter Datenbankzugriff / API verfügbar"
+        - "Eingeschränkt – nur Teilexporte möglich"
+        - "Nein – keine Export-Möglichkeit (manuell)"
+        - "Weiß ich noch nicht"
+    validations:
+      required: true
+
+  # ─────────────────────────────────────────────────────────
+  #  BLOCK 8 – REPORTING & KPIs
+  # ─────────────────────────────────────────────────────────
+
+  - type: markdown
+    attributes:
+      value: "---\n## 📊 8 · Reporting & KPIs"
+
+  - type: checkboxes
+    id: kpis
+    attributes:
+      label: Welche Kennzahlen / KPIs sind für Ihr Management wichtig? (Mehrfachauswahl)
+      options:
+        - label: "Pipeline-Volumen (Gesamtwert offener Opportunities)"
+        - label: "Pipeline nach Vertriebsphase (Trichter)"
+        - label: "Forecast / Umsatzprognose (Monat / Quartal / Jahr)"
+        - label: "Win Rate (Gewonnene vs. verlorene Deals)"
+        - label: "Durchschnittliche Verkaufszyklusdauer"
+        - label: "Lead-Konvertierungsrate (Lead → Opportunity)"
+        - label: "Aktivitäten je Vertriebler (Anrufe, Termine, E-Mails)"
+        - label: "Umsatz je Vertriebler / Team"
+        - label: "Loss-Analyse (Warum verlieren wir Deals?)"
+        - label: "Kunden nach Kategorie / Umsatzpotenzial"
+        - label: "Neue vs. Bestandskunden"
+        - label: "Quotenerfüllung / Zielerreichung"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: ziele_vertriebler
+    attributes:
+      label: Sollen Vertriebsziele (Quoten) in Dynamics 365 hinterlegt werden?
+      options:
+        - "Ja – Jahres- und/oder Quartalsziele je Vertriebler"
+        - "Ja – Teamziele auf Abteilungsebene"
+        - "Nein – Ziele werden extern (Excel / BI) verwaltet"
+        - "Weiß ich noch nicht"
+    validations:
+      required: true
+
+  # ─────────────────────────────────────────────────────────
+  #  BLOCK 9 – SONDERWÜNSCHE & PRIORITÄTEN
+  # ─────────────────────────────────────────────────────────
+
+  - type: markdown
+    attributes:
+      value: "---\n## 🌟 9 · Sonderwünsche & Prioritäten"
+
+  - type: dropdown
+    id: mobile
+    attributes:
+      label: Wird die mobile Nutzung (Smartphone / Tablet) benötigt?
+      options:
+        - "Ja – intensiv, v. a. Außendienst unterwegs"
+        - "Ja – gelegentlich"
+        - "Nein – nur Desktop-Nutzung"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: outlook_app
+    attributes:
+      label: Soll die Dynamics 365 App for Outlook integriert werden?
+      description: "Ermöglicht das Nachverfolgen von E-Mails direkt aus Outlook heraus."
+      options:
+        - "Ja – für alle Vertriebsmitarbeiter"
+        - "Ja – nur für bestimmte Nutzergruppen"
+        - "Nein"
+        - "Weiß ich noch nicht"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: copilot_ki
+    attributes:
+      label: Interesse an KI-Funktionen (Microsoft Copilot for Sales)?
+      description: "z. B. automatische Meeting-Zusammenfassungen, E-Mail-Entwürfe, Lead-Scoring per KI"
+      options:
+        - "Ja – sehr interessiert, soll von Anfang an dabei sein"
+        - "Ja – als spätere Ausbaustufe"
+        - "Nein"
+        - "Weiß ich nicht, bitte informieren"
+    validations:
+      required: true
+
+  - type: textarea
+    id: nicht_wollen
+    attributes:
+      label: Was soll das System NICHT können oder enthalten?
+      description: >
+        Manchmal ist es genauso wichtig zu wissen, was explizit
+        NICHT gewünscht wird – z. B. bestimmte Module, zu viel Komplexität,
+        automatische Prozesse die der Nutzer ablehnt, etc.
+      placeholder: |
+        Beispiel:
+        - Keine automatischen E-Mails ohne manuelle Freigabe
+        - Kein Kundendienst-Modul / Service Hub
+        - Keine Marketing-Kampagnen in D365
+        - Keine zu komplexen Formulare (Einfachheit ist wichtig!)
+    validations:
+      required: false
+
+  - type: textarea
+    id: top3_prioritaeten
+    attributes:
+      label: "🏆 Was sind Ihre Top 3 Prioritäten für dieses Projekt?"
+      description: "Was muss unbedingt funktionieren, damit das Projekt für Sie ein Erfolg ist?"
+      placeholder: |
+        1. Alle Vertriebsmitarbeiter nutzen das System aktiv (Adoption)
+        2. Die Pipeline ist jederzeit transparent für die Geschäftsführung
+        3. Nahtlose Integration mit unserem SAP-System
+    validations:
+      required: true
+
+  - type: textarea
+    id: herausforderungen
+    attributes:
+      label: Welche Herausforderungen / Schmerzpunkte haben Sie heute?
+      description: >
+        Was läuft in Ihrem aktuellen Vertriebsprozess nicht gut?
+        Was kostet am meisten Zeit oder führt zu Fehlern?
+      placeholder: |
+        Beispiel:
+        - Opportunities werden in Excel gepflegt → keine zentrale Sicht
+        - Vertriebsleiter hat keinen Echtzeit-Einblick in die Pipeline
+        - Leads gehen verloren, weil kein strukturierter Follow-up-Prozess
+        - Angebote werden manuell in Word erstellt → fehleranfällig
+        - Kein Wissen, warum Deals verloren gehen
+    validations:
+      required: true
+
+  - type: textarea
+    id: sonstiges
+    attributes:
+      label: Sonstige Informationen oder Anmerkungen
+      description: "Gibt es etwas Wichtiges, das wir noch nicht abgefragt haben?"
+      placeholder: "Freies Textfeld – alles, was Ihnen noch wichtig erscheint."
+    validations:
+      required: false
+
+  # ─────────────────────────────────────────────────────────
+  #  ABSCHLUSS
+  # ─────────────────────────────────────────────────────────
+
+  - type: checkboxes
+    id: bestaetigung
+    attributes:
+      label: ✅ Bestätigung
+      options:
+        - label: >
+            Ich habe alle Felder nach bestem Wissen ausgefüllt und bin damit einverstanden,
+            dass diese Informationen zur Vorbereitung des Dynamics 365 Projekts genutzt werden.
+          required: true
+        - label: >
+            Ich bin damit einverstanden, für eventuelle Rückfragen kontaktiert zu werden.
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ### 🎉 Vielen Dank!
+        
+        Wir werden Ihre Angaben sorgfältig auswerten und uns innerhalb von
+        **1–2 Werktagen** bei Ihnen melden, um die nächsten Schritte zu besprechen.
+        
+        > **Was passiert als nächstes?**
+        > 1. 📋 Wir analysieren Ihre Anforderungen
+        > 2. 📞 Wir vereinbaren ein Kick-off / Discovery-Gespräch (ca. 60–90 Min.)
+        > 3. 📄 Sie erhalten ein erstes Projektkonzept & Angebot
